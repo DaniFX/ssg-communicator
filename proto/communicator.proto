@@ -1,0 +1,28 @@
+syntax = "proto3";
+
+package communicator;
+
+option go_package = "github.com/ssg/ssg-communicator/internal/pb";
+
+service Communicator {
+  rpc SendEmail(SendEmailRequest) returns (SendEmailResponse);
+}
+
+message SendEmailRequest {
+  string to = 1;
+  string subject = 2;
+  string body = 3;
+  EmailType type = 4;
+}
+
+message SendEmailResponse {
+  bool success = 1;
+  string message = 2;
+  string message_id = 3;
+}
+
+enum EmailType {
+  EMAIL_TYPE_UNSPECIFIED = 0;
+  EMAIL_TYPE_TEXT = 1;
+  EMAIL_TYPE_HTML = 2;
+}
